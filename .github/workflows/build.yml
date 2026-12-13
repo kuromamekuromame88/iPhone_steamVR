@@ -1,0 +1,59 @@
+
+name: IOS向けのIPA生成
+
+on:
+  push:
+    branches: [ "master" ]
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Xcodeのversion確認
+        run: xcodebuild -version
+
+      - name: 初期化
+        run: |
+          xcodebuild clean \
+            -project ./iPhoneVR.xcodeproj \
+            -scheme Unity-iPhone \
+            -configuration Release
+
+      - name: アーカイブ（署名なし）
+        run: |
+          xcodebuild archive \
+            -project ./iPhoneVR.xcodeproj \
+            -scheme iPhoneVR \
+            -configuration Release \
+            -sdk iphoneos \
+            -archivePath build/iPhoneVR.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: 署名なしIPAの作成
+        run: |
+          mkdir -p build/ipa/Payload
+
+          brew install tree
+          tree
+
+          cp -R \
+            build/iPhoneVR.xcarchive/Products/Applications/iPhoneVR.app \
+            build/ipa/Payload/
+
+          cd build/ipa
+          zip -r iPhoneVR.ipa Payload
+
+      - name: 署名なしIPAのartifactへのアップロード
+        uses: actions/upload-artifact@v7
+        with:
+          archive: true
+          path: build/ipa/iPhoneVR.ipa
