@@ -5,12 +5,17 @@ import UIKit
 @MainActor
 final class HeadsetLink: ObservableObject {
     @Published var status = "未接続"
+    @Published var streamStatus = "映像未接続"
     @Published var server = UserDefaults.standard.string(forKey: "server") ?? "http://192.168.1.10:8765"
     @Published var streamURL: URL?
 
     private let motion = CMMotionManager()
     private var timer: Timer?
-    private let session = URLSession(configuration: .default)
+    private let session: URLSession = {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.timeoutIntervalForRequest = 5
+        return URLSession(configuration: configuration)
+    }()
     private var sendingPose = false
 
     func connect() {
@@ -21,6 +26,7 @@ final class HeadsetLink: ObservableObject {
         UserDefaults.standard.set(server, forKey: "server")
         disconnect()
         streamURL = base.appendingPathComponent("stream")
+        streamStatus = "映像サーバーへ接続中: \(base.host ?? "?")"
         motion.deviceMotionUpdateInterval = 1.0 / 90.0
         guard motion.isDeviceMotionAvailable else { status = "この端末で姿勢センサーを利用できません"; return }
         motion.startDeviceMotionUpdates(using: .xArbitraryCorrectedZVertical)
@@ -36,6 +42,7 @@ final class HeadsetLink: ObservableObject {
         motion.stopDeviceMotionUpdates()
         streamURL = nil
         status = "未接続"
+        streamStatus = "映像未接続"
     }
 
     private func sendPose() {
@@ -52,7 +59,7 @@ final class HeadsetLink: ObservableObject {
                 guard let self else { return }
                 self.sendingPose = false
                 if error != nil || (response as? HTTPURLResponse)?.statusCode != 204 {
-                    self.status = "PCとの姿勢通信を確認してください"
+                    self.status = "PCへの接続失敗: IPアドレスとサーバーを確認してください"
                 }
             }
         }.resume()
@@ -67,7 +74,8 @@ struct ContentView: View {
         ZStack {
             Color.black.ignoresSafeArea()
             if let url = link.streamURL {
-                MJPEGView(url: url).id(url).ignoresSafeArea()
+                MJPEGView(url: url) { message in link.streamStatus = message }
+                    .id(url).frame(maxWidth: .infinity, maxHeight: .infinity).ignoresSafeArea()
                     .overlay(alignment: .center) { Rectangle().fill(.white.opacity(0.18)).frame(width: 1) }
                     .onTapGesture { showControls.toggle() }
             }
@@ -82,6 +90,7 @@ struct ContentView: View {
                         Button("切断") { link.disconnect() }.buttonStyle(.bordered)
                     }
                     Text(link.status).font(.caption).foregroundStyle(.white.opacity(0.85))
+                    Text(link.streamStatus).font(.caption2).foregroundStyle(.white.opacity(0.75))
                     Text("画面をタップすると操作欄を隠します").font(.caption2)
                 }
                 .padding(24).background(.black.opacity(0.78), in: RoundedRectangle(cornerRadius: 18))
@@ -95,11 +104,12 @@ struct ContentView: View {
 
 struct MJPEGView: UIViewRepresentable {
     let url: URL
+    let onStatus: (String) -> Void
     func makeUIView(context: Context) -> UIImageView {
         let view = UIImageView()
         view.contentMode = .scaleAspectFit
         view.backgroundColor = .black
-        context.coordinator.start(url, imageView: view)
+        context.coordinator.start(url, imageView: view, onStatus: onStatus)
         return view
     }
     func updateUIView(_ uiView: UIImageView, context: Context) {}
@@ -109,9 +119,20 @@ struct MJPEGView: UIViewRepresentable {
         private var task: URLSessionDataTask?
         private var session: URLSession?
         private var streamDelegate: StreamDelegate?
-        func start(_ url: URL, imageView: UIImageView) {
-            let delegate = StreamDelegate { [weak imageView] data in
-                DispatchQueue.main.async { imageView?.image = UIImage(data: data) }
+        func start(_ url: URL, imageView: UIImageView, onStatus: @escaping (String) -> Void) {
+            var displayedFirstFrame = false
+            let delegate = StreamDelegate(onStatus: onStatus) { [weak imageView] data in
+                guard let image = UIImage(data: data) else {
+                    DispatchQueue.main.async { onStatus("JPEG画像をデコードできません") }
+                    return
+                }
+                DispatchQueue.main.async {
+                    imageView?.image = image
+                    if !displayedFirstFrame {
+                        displayedFirstFrame = true
+                        onStatus("映像フレームをiPhoneに表示中")
+                    }
+                }
             }
             streamDelegate = delegate
             let session = URLSession(configuration: .default, delegate: delegate, delegateQueue: nil)
@@ -127,8 +148,20 @@ struct MJPEGView: UIViewRepresentable {
 
 final class StreamDelegate: NSObject, URLSessionDataDelegate {
     private var buffer = Data()
+    private let onStatus: (String) -> Void
     private let onFrame: (Data) -> Void
-    init(onFrame: @escaping (Data) -> Void) { self.onFrame = onFrame }
+    init(onStatus: @escaping (String) -> Void, onFrame: @escaping (Data) -> Void) {
+        self.onStatus = onStatus
+        self.onFrame = onFrame
+    }
+    func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive response: URLResponse,
+                    completionHandler: @escaping (URLSession.ResponseDisposition) -> Void) {
+        let code = (response as? HTTPURLResponse)?.statusCode ?? -1
+        DispatchQueue.main.async {
+            self.onStatus(code == 200 ? "映像接続済み、フレーム待ち" : "映像HTTPエラー: \(code)")
+        }
+        completionHandler(code == 200 ? .allow : .cancel)
+    }
     func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
         buffer.append(data)
         let startMarker = Data([0xff, 0xd8]), endMarker = Data([0xff, 0xd9])
@@ -138,5 +171,9 @@ final class StreamDelegate: NSObject, URLSessionDataDelegate {
             buffer.removeSubrange(..<end.upperBound)
         }
         if buffer.count > 8_000_000 { buffer.removeAll(keepingCapacity: true) }
+    }
+    func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
+        let message = error.map { "映像接続エラー: \($0.localizedDescription)" } ?? "映像ストリームが終了しました"
+        DispatchQueue.main.async { self.onStatus(message) }
     }
 }
