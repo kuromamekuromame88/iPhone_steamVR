@@ -1,28 +1,122 @@
 // !$*UTF8*$!
 {
- archiveVersion = 1;
- classes = {};
- objectVersion = 56;
- objects = {
-  A10000000000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iPhoneVRApp.swift; sourceTree = "<group>";};
-  A10000000000000000000002 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>";};
-  A10000000000000000000003 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>";};
-  A10000000000000000000004 = {isa = PBXFileReference; lastKnownFileType = wrapper.application; path = iPhoneVR.app; sourceTree = BUILT_PRODUCTS_DIR;};
-  A10000000000000000000005 = {isa = PBXGroup; children = (A10000000000000000000001, A10000000000000000000002, A10000000000000000000003, A10000000000000000000006,); sourceTree = "<group>";};
-  A10000000000000000000006 = {isa = PBXGroup; children = (A10000000000000000000004,); name = Products; sourceTree = "<group>";};
-  A10000000000000000000007 = {isa = PBXBuildFile; fileRef = A10000000000000000000001;};
-  A10000000000000000000008 = {isa = PBXBuildFile; fileRef = A10000000000000000000002;};
-  A10000000000000000000009 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000007, A10000000000000000000008,); runOnlyForDeploymentPostprocessing = 0;};
-  A1000000000000000000000A = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
-  A1000000000000000000000B = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
-  A1000000000000000000000C = {isa = PBXNativeTarget; buildConfigurationList = A1000000000000000000000D; buildPhases = (A10000000000000000000009, A1000000000000000000000A, A1000000000000000000000B,); buildRules = (); dependencies = (); name = iPhoneVR; productName = iPhoneVR; productReference = A10000000000000000000004; productType = "com.apple.product-type.application";};
-  A1000000000000000000000E = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 1600; TargetAttributes = {A1000000000000000000000C = {CreatedOnToolsVersion = 16.0;};};}; buildConfigurationList = A1000000000000000000000F; compatibilityVersion = "Xcode 14.0"; mainGroup = A10000000000000000000005; productRefGroup = A10000000000000000000006; projectDirPath = ""; projectRoot = ""; targets = (A1000000000000000000000C,);};
-  A10000000000000000000010 = {isa = XCConfigurationList; buildConfigurations = (A10000000000000000000011, A10000000000000000000012,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
-  A10000000000000000000011 = {isa = XCBuildConfiguration; buildSettings = {IPHONEOS_DEPLOYMENT_TARGET = 16.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0;}; name = Debug;};
-  A10000000000000000000012 = {isa = XCBuildConfiguration; buildSettings = {IPHONEOS_DEPLOYMENT_TARGET = 16.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0;}; name = Release;};
-  A1000000000000000000000D = {isa = XCConfigurationList; buildConfigurations = (A10000000000000000000013, A10000000000000000000014,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
-  A10000000000000000000013 = {isa = XCBuildConfiguration; buildSettings = {GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = iPhoneVR/Info.plist; PRODUCT_BUNDLE_IDENTIFIER = local.iphonevr.viewer; PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = "1"; SWIFT_VERSION = 5.0; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";}; name = Debug;};
-  A10000000000000000000014 = {isa = XCBuildConfiguration; buildSettings = {GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = iPhoneVR/Info.plist; PRODUCT_BUNDLE_IDENTIFIER = local.iphonevr.viewer; PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = "1"; SWIFT_VERSION = 5.0; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";}; name = Release;};
- };
- rootObject = A1000000000000000000000E;
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000000000000000000007 /* iPhoneVRApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000001 /* iPhoneVRApp.swift */; };
+		A10000000000000000000008 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000002 /* ContentView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A10000000000000000000001 /* iPhoneVRApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iPhoneVRApp.swift; sourceTree = "<group>"; };
+		A10000000000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A10000000000000000000003 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A10000000000000000000004 /* iPhoneVR.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = iPhoneVR.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A1000000000000000000000A /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A10000000000000000000005 = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000015 /* iPhoneVR */,
+				A10000000000000000000006 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A10000000000000000000006 /* Products */ = {isa = PBXGroup; children = (A10000000000000000000004 /* iPhoneVR.app */,); name = Products; sourceTree = "<group>"; };
+		A10000000000000000000015 /* iPhoneVR */ = {
+			isa = PBXGroup;
+			path = iPhoneVR;
+			sourceTree = "<group>";
+			children = (
+				A10000000000000000000001 /* iPhoneVRApp.swift */,
+				A10000000000000000000002 /* ContentView.swift */,
+				A10000000000000000000003 /* Info.plist */,
+			);
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A1000000000000000000000C /* iPhoneVR */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1000000000000000000000D /* Build configuration list for PBXNativeTarget "iPhoneVR" */;
+			buildPhases = (A10000000000000000000009 /* Sources */, A1000000000000000000000A /* Frameworks */, A1000000000000000000000B /* Resources */,);
+			buildRules = ();
+			dependencies = ();
+			name = iPhoneVR;
+			productName = iPhoneVR;
+			productReference = A10000000000000000000004 /* iPhoneVR.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A1000000000000000000000E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 1600; TargetAttributes = {A1000000000000000000000C = {CreatedOnToolsVersion = 16.0; }; }; };
+			buildConfigurationList = A1000000000000000000000F /* Build configuration list for PBXProject "iPhoneVR" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base,);
+			mainGroup = A10000000000000000000005;
+			productRefGroup = A10000000000000000000006;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (A1000000000000000000000C /* iPhoneVR */,);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A1000000000000000000000B /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A10000000000000000000009 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000007 /* iPhoneVRApp.swift in Sources */, A10000000000000000000008 /* ContentView.swift in Sources */,); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A10000000000000000000011 /* Debug project */ = {isa = XCBuildConfiguration; buildSettings = {CLANG_ENABLE_MODULES = YES; }; name = Debug; };
+		A10000000000000000000012 /* Release project */ = {isa = XCBuildConfiguration; buildSettings = {CLANG_ENABLE_MODULES = YES; }; name = Release; };
+		A10000000000000000000013 /* Debug target */ = {isa = XCBuildConfiguration; buildSettings = {
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = iPhoneVR/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.iphonevr.viewer;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			}; name = Debug; };
+		A10000000000000000000014 /* Release target */ = {isa = XCBuildConfiguration; buildSettings = {
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = iPhoneVR/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.iphonevr.viewer;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			}; name = Release; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A1000000000000000000000D /* Build configuration list for PBXNativeTarget "iPhoneVR" */ = {isa = XCConfigurationList; buildConfigurations = (A10000000000000000000013 /* Debug target */, A10000000000000000000014 /* Release target */,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A1000000000000000000000F /* Build configuration list for PBXProject "iPhoneVR" */ = {isa = XCConfigurationList; buildConfigurations = (A10000000000000000000011 /* Debug project */, A10000000000000000000012 /* Release project */,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+	};
+	rootObject = A1000000000000000000000E /* Project object */;
 }
