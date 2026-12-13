@@ -148,6 +148,10 @@ struct MJPEGView: UIViewRepresentable {
 
 final class StreamDelegate: NSObject, URLSessionDataDelegate {
     private var buffer = Data()
+    private var receivedBytes = 0
+    private var reportedData = false
+    private var reportedMissingJPEG = false
+    private var parsedFrame = false
     private let onStatus: (String) -> Void
     private let onFrame: (Data) -> Void
     init(onStatus: @escaping (String) -> Void, onFrame: @escaping (Data) -> Void) {
@@ -163,14 +167,25 @@ final class StreamDelegate: NSObject, URLSessionDataDelegate {
         completionHandler(code == 200 ? .allow : .cancel)
     }
     func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
+        receivedBytes += data.count
         buffer.append(data)
+        if !reportedData {
+            reportedData = true
+            let count = receivedBytes
+            DispatchQueue.main.async { self.onStatus("映像データ受信中（\(count) bytes）、JPEGを検索中") }
+        }
         let startMarker = Data([0xff, 0xd8]), endMarker = Data([0xff, 0xd9])
         while let start = buffer.range(of: startMarker),
               let end = buffer.range(of: endMarker, options: [], in: start.lowerBound..<buffer.endIndex) {
+            parsedFrame = true
             onFrame(Data(buffer[start.lowerBound..<end.upperBound]))
             buffer.removeSubrange(..<end.upperBound)
         }
         if buffer.count > 8_000_000 { buffer.removeAll(keepingCapacity: true) }
+        if !parsedFrame && !reportedMissingJPEG && receivedBytes >= 1_000_000 {
+            reportedMissingJPEG = true
+            DispatchQueue.main.async { self.onStatus("映像データ1MB受信済み、JPEGフレームを検出できません") }
+        }
     }
     func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
         let message = error.map { "映像接続エラー: \($0.localizedDescription)" } ?? "映像ストリームが終了しました"
