@@ -23,7 +23,7 @@ jobs:
         run: |
           xcodebuild clean \
             -project ./iPhoneVR.xcodeproj \
-            -scheme Unity-iPhone \
+            -scheme iPhoneVR \
             -configuration Release
 
       - name: アーカイブ（署名なし）
