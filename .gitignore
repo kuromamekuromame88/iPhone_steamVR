@@ -1,0 +1,6 @@
+PC/.venv/
+PC/driver/build/
+PC/driver/bin/
+DerivedData/
+*.xcuserstate
+xcuserdata/

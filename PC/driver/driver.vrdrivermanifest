@@ -1,0 +1,8 @@
+{
+  "alwaysActivate": true,
+  "name": "iphonevr",
+  "directory": "",
+  "resourceOnly": false,
+  "hmd_presence": "iPhoneVR",
+  "interfaces": ["IServerTrackedDeviceProvider_004"]
+}
